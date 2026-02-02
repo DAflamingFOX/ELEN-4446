@@ -1,0 +1,489 @@
+\documentclass[12pt]{article}
+
+% Set the page to be letter paper and have small margins
+\usepackage{geometry}
+\geometry{letterpaper, left=15mm, right=15mm, top=15mm, bottom=20mm}
+
+
+% LuaLaTeX font setup
+\usepackage{fontspec}
+\usepackage{unicode-math}
+
+% Text font
+\setmainfont{DejaVu Serif}
+
+% Math font
+\setmathfont{STIX Two Math}
+
+\usepackage{parskip}
+\usepackage{amsmath}
+\usepackage{amsthm}
+% \usepackage{enumitem}
+% \usepackage{multicol}
+\usepackage{graphicx}
+% \usepackage{pgfplots}
+% \pgfplotsset{compat=1.18}
+% \usepackage{cancel}
+% \usepackage{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage{cleveref}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection}{1em}{}
+
+\usepackage[style=ieee]{biblatex}
+\addbibresource{src/refs.bib}
+
+\makeatletter
+\newcommand{\course}[1]{\def\@course{#1}}
+
+\renewcommand{\maketitle}{
+    \noindent
+    \@author \hfill \@course \newline
+    \@date
+    \begin{center}
+        \large\textbf{\@title}
+    \end{center}
+    \bigskip
+}
+
+\input{src/assets/nmos_parameters.tex}
+\input{src/assets/pmos_parameters.tex}
+
+\begin{document}
+
+\author{Jeffrey Morris}
+\course{ELEN 4446-010}
+\date{\today}
+\title{Homework 1}
+
+\maketitle
+
+\section{Overview}
+
+\begin{center}
+
+    {\large
+        NMOS Process Characterization Summary \\
+        \begin{tabular}{ ccl }
+            \toprule
+            Variable                       & Value           & Notes                                                                      \\
+            \midrule
+            $\mathrm{k_n'}$                & $\knp$          & $\mathrm{L_n = 2}\mu\mathrm{m,\,V_{sb} = 0V}$                              \\
+            $\mathrm{V_{T0n}}$             & $\vton$         & $\mathrm{L_n = 2}\mu\mathrm{m,\,V_{sb} = 0V}$                              \\
+            $\mathrm{2}\phi\mathrm{_{Fn}}$ & $\tpfn$         & $\mathrm{L_n = 2}\mu\mathrm{m,\,V_{sb} = \{0,\, 0.25,\, 0.5,\, 0.75 \} V}$ \\
+            $\gamma_n$                     & $\gamman$       & $\mathrm{L_n = 2}\mu\mathrm{m,\,V_{sb} = \{0,\, 0.25,\, 0.5,\, 0.75 \} V}$ \\
+            $\lambda\mathrm{_{n1}}$        & $\lambdanone$   & $\mathrm{L_n = 0.3}\mu\mathrm{m}$                                          \\
+            $\lambda\mathrm{_{n2}}$        & $\lambdantwo$   & $\mathrm{L_n = 0.5}\mu\mathrm{m}$                                          \\
+            $\lambda\mathrm{_{n3}}$        & $\lambdanthree$ & $\mathrm{L_n = 1}\mu\mathrm{m}$                                            \\
+            $\lambda\mathrm{_{n4}}$        & $\lambdanfour$  & $\mathrm{L_n = 1.5}\mu\mathrm{m}$                                          \\
+            $\lambda\mathrm{_{n5}}$        & $\lambdanfive$  & $\mathrm{L_n = 2}\mu\mathrm{m}$                                            \\
+            \bottomrule
+        \end{tabular}
+    }
+
+    \bigskip
+
+    {\large
+        PMOS Process Characterization Summary \\
+        \begin{tabular}{ ccl }
+            \toprule
+            Variable                      & Value           & Notes                                                                                          \\
+            \midrule
+            $\mathrm{k_p'}$               & $\kpp$          & $\mathrm{L_p = 2}\mu\mathrm{m} \text{ and } \mathrm{V_{bs} = 0V}$                              \\
+            $\mathrm{V_{T0p}}$             & $\vtopmos$      & $\mathrm{L_p = 2}\mu\mathrm{m} \text{ and } \mathrm{V_{bs} = 0V}$                              \\
+            $\mathrm{2}\phi\mathrm{_{Fp}}$ & $\tpfp$         & $\mathrm{L_p = 2}\mu\mathrm{m} \text{ and } \mathrm{V_{bs} = \{0,\, 0.25,\, 0.5,\, 0.75 \} V}$ \\
+            $\gamma_p$                      & $\gammap$       & $\mathrm{L_p = 2}\mu\mathrm{m} \text{ and } \mathrm{V_{bs} = \{0,\, 0.25,\, 0.5,\, 0.75 \} V}$ \\
+            $\lambda\mathrm{_p{1}}$        & $\lambdapone$   & $\mathrm{L_p = 0.3}\mu\mathrm{m}$                                                              \\
+            $\lambda\mathrm{_p{2}}$        & $\lambdaptwo$   & $\mathrm{L_p = 0.5}\mu\mathrm{m}$                                                              \\
+            $\lambda\mathrm{_p{3}}$        & $\lambdapthree$ & $\mathrm{L_p = 1}\mu\mathrm{m}$                                                                \\
+            $\lambda\mathrm{_p{4}}$        & $\lambdapfour$  & $\mathrm{L_p = 1.5}\mu\mathrm{m}$                                                              \\
+            $\lambda\mathrm{_p{5}}$        & $\lambdapfive$  & $\mathrm{L_p = 2}\mu\mathrm{m}$                                                                \\
+            \bottomrule
+        \end{tabular}
+    }
+
+\end{center}
+
+\newpage
+
+\section{NMOS Characterization}
+
+\subsection{LTSpice Setup}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/spice/nmos_kprime.png}
+    \caption{LTSpice Schematic for extracting: $k_n'$, $V_{T0n}$, $2\phi_{Fn}$, and $\gamma_n$.}
+    \label{fig:nmos_spice_kprime}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/spice/nmos_lambda.png}
+    \caption{LTSpice Schematic for extracting $\lambda_n$.}
+    \label{fig:nmos_spice_lambda}
+\end{figure}
+
+\subsection{Estimating $k_n'$ and $V_{T0n}$}
+
+To estimate $k_n'$ and $V_{T0n}$ we must first rearrange the MOSFET current equation:
+\begin{gather*}
+    I_{d} = \frac{k_n'}{2}\frac{w_n}{l_n} \left( V_{gs} - V_{Tn} \right)^2 \\
+    \sqrt{I_{d}} = \left(\frac{k_n' \cdot w_n}{2 l_n}\right)^{\frac{1}{2}} \cdot \left( V_{gs} - V_{Tn} \right) \\
+    V_{gs} = \left(\frac{k_n' \cdot w_n}{2 l_n}\right)^{\frac{-1}{2}} \cdot \sqrt{I_{d}} +V_{Tn} \\
+\end{gather*}
+Since this function is in the form of $y=mx+b$, we can use linear regression to find $k_n'$ and $V_{T0n}$:
+\begin{equation}
+    k_n' = \frac{2l}{w\cdot m^2}
+    \label{eq:knp}
+\end{equation}
+
+\begin{equation}
+    V_{Tn} = b
+    \label{eq:vtn}
+\end{equation}
+
+Using \cref{eq:vtn}, and $V_{sb}=0$, we can say that: $V_{Tn} = V_{T0n}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/nmos_drain-current_vs_gate-source-voltage.png}
+    \caption{$\sqrt{I_{d}}$ plotted against $V_{gs}$ for varying $V_{sb}$ values.}
+    \label{fig:nmos_id_vs_vgs}
+\end{figure}
+
+Using \cref{eq:knp}, \cref{eq:vtn}, and linear regression on \cref{fig:nmos_id_vs_vgs}, ($V_{sb}=0$), we get the following results:
+
+\begin{center}
+    \begin{tabular}{ cc }
+        \toprule
+        Parameter    & Value         \\
+        \midrule
+        $k_n'$       & $\knp$        \\
+        $V_{T0n}$    & $\vton$       \\
+        2-norm error & $\knptwonorm$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\subsection{Estimating $2\phi_{Fn}$} \label{sub:tfn}
+
+Using the threshold voltage equation, $V_{Tn} = V_{T0n} + \gamma_n \left[ \sqrt{2\phi_{Fn} + V_{sb}} - \sqrt{2\phi_{Fn}} \right]$, we can define $\alpha_m$ such that:
+\begin{gather*}
+    \alpha_m=V_{Tnm} - V_{T0n}
+\end{gather*}
+
+By creating a ratio of $\alpha_m$ values we can eliminate the $\gamma_n$ term, and since we can calculate the $\alpha_m$ values, we can define errors as such:
+\begin{gather*}
+e_1 = \frac{ \left[ \sqrt{2\phi_{Fn} + V_{sb2}} -\sqrt{2\phi_{Fn}} \right]}{ \left[ \sqrt{2\phi_{Fn} + V_{sb1}} -\sqrt{2\phi_{Fn}} \right]} - \frac{\alpha_2}{\alpha_1} \\
+e_2 = \frac{ \left[ \sqrt{2\phi_{Fn} + V_{sb3}} -\sqrt{2\phi_{Fn}} \right]}{ \left[ \sqrt{2\phi_{Fn} + V_{sb2}} -\sqrt{2\phi_{Fn}} \right]} - \frac{\alpha_3}{\alpha_2}
+\end{gather*}
+
+Now we can minimize the error terms by calculating the 2-norm error over a range of $2\phi_{Fn}$ values, and choose the value with the lowest error to be what we accept as true.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/nmos_2-norm-error_vs_two-phi-f.png}
+    \caption{2-norm error vs $2\phi_{Fn}$ estimations}
+    \label{fig:nmos_twophi}
+\end{figure}
+
+Using \cref{fig:nmos_twophi}, we extract the following data:
+
+\begin{center}
+    \begin{tabular}{ cc }
+        \toprule
+        Parameter    & Value          \\
+        \midrule
+        $2\phi_{Fn}$ & $\tpfn$        \\
+        2-norm error & $\tpfntwonorm$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\subsection{Estimating $\gamma_n$} \label{sub:gamma_n}
+
+Using our estimation of $2\phi_{Fn}$ from \cref{fig:nmos_twophi}, we can calculate $\gamma_n$ using the following:
+\begin{equation}
+    V_{Tn} = \gamma_n \left[ \sqrt{2\phi_{Fn} + V_{sb}} - \sqrt{2\phi_{Fn}} \right] + V_{T0n}
+    \label{eq:gamma}
+\end{equation}
+
+Plotting \cref{eq:gamma} will produce the following:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/nmos_threshold-voltage_vs_source-body-voltage.png}
+    \caption{Plot of \cref{eq:gamma}.}
+    \label{fig:nmos_gamma}
+\end{figure}
+
+From \cref{eq:gamma} and \cref{fig:nmos_gamma}, we can extract $\gamma_n$ using linear regression:
+
+\begin{center}
+    \begin{tabular}{ cc }
+        \toprule
+        Parameter    & Value            \\
+        \midrule
+        $\gamma_n$   & $\gamman$        \\
+        2-norm error & $\gammantwonorm$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\subsection{Estimating $\lambda_n$} \label{sub:lambdan}
+
+To find $\lambda_n$ we must look at the full MOSFET current equation:
+\begin{gather*}
+    I_d=\frac{k_n'}{2}\frac{w_n}{l_n}\left( V_{gs} - V_{Tn} \right)^2 \left( 1 + \lambda_n V_{ds} \right)
+\end{gather*}
+
+If we keep most of the equation constant, we can simplify the equation as such:
+\begin{equation}
+    I_d = I_d^*\lambda_n \cdot V_{ds} + I_d^*
+    \label{eq:lambda}
+\end{equation}
+Where $I_d^* = \frac{k_n'}{2}\frac{w_n}{l_n}\left( V_{gs} - V_{Tn} \right)^2$, and is constant for each graph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/nmos_drain-current_vs_drain-source-voltage.png}
+    \caption{$I_d$ vs $V_{ds}$ for different channel length values.}
+    \label{fig:nmos_id_vs_vds}
+\end{figure}
+
+If we then plot \cref{eq:lambda} with different channel lengths, we can see how $\lambda_n$ is affected, this is shown in \cref{fig:nmos_id_vs_vds}.
+
+Using linear regression once again, we can see that we can solve for $\lambda_n$ as such:
+\begin{equation}
+    \lambda_n = \frac{m}{b}
+    \label{eq:lambda_linreg}
+\end{equation}
+
+Since \cref{fig:nmos_id_vs_vds} is non-linear, we want to choose a small portion for the linear regression.
+We want to choose a portion where $V_{ds}$ is large enough that we are fully in the saturation region.
+However, we don't want to choose a portion where $V_{ds}$ is too high, or we may be experiencing punchthrough.
+
+Punchthrough is a phenomenon where the charge built up over the drain is able to bypass the gate region and create a channel deep within the bulk \cite[Sec.~2.2]{stockinger2000}.
+This new channel is able to pass current, which the gate cannot control.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/nmos_drain-current_vs_drain-source-voltage_with_windows.png}
+    \caption{\cref{fig:nmos_id_vs_vds} with linear regression regions highlighted.}
+    \label{fig:nmos_id_vs_vds_highlighted}
+\end{figure}
+
+As shown in \cref{fig:nmos_id_vs_vds_highlighted}, I chose to start linear regression at 1V, and using \cref{eq:lambda_linreg}, we can extract the following values:
+
+\begin{center}
+    \begin{tabular}{ ccc }
+        \toprule
+        Channel Length            & $\lambda$ Value & 2-norm Error           \\
+        \midrule
+        $L_n = 0.3 \mu\mathrm{m}$ & $\lambdanone$   & $\lambdantwonormone$   \\
+        $L_n = 0.5 \mu\mathrm{m}$ & $\lambdantwo$   & $\lambdantwonormtwo$   \\
+        $L_n = 1 \mu\mathrm{m}$   & $\lambdanthree$ & $\lambdantwonormthree$ \\
+        $L_n = 1.5 \mu\mathrm{m}$ & $\lambdanfour$  & $\lambdantwonormfour$  \\
+        $L_n = 2 \mu\mathrm{m}$   & $\lambdanfive$  & $\lambdantwonormfive$  \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+We can also plot this table on a graph to visualize how the channel length affects the body-effect.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/nmos_lambda_vs_channel-length.png}
+    \caption{$\lambda_n$ values vs channel length.}
+    \label{fig:nmos_ln_vs_id}
+\end{figure}
+
+\section{PMOS Characterization}
+
+The process for P-Type MOSFETs is almost identical, except for the LTSpice setup, and ensuring the correct signage on values.
+
+\subsection{LTSpice Setup}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/spice/pmos_kprime.png}
+    \caption{LTSpice Schematic for extracting: $k_p'$, $V_{T0p}$, $2\phi_{Fp}$, and $\gamma_p$.}
+    \label{fig:pmos_spice_kprime}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/spice/pmos_lambda.png}
+    \caption{LTSpice Schematic for extracting $\lambda_p$.}
+    \label{fig:pmos_spice_lambda}
+\end{figure}
+
+\subsection{Estimating $k_p'$ and $V_{T0p}$}
+
+Similar to \cref{eq:knp} and \cref{eq:vtn} we have the following for PMOS:
+
+\begin{gather*}
+    I_{d} = \frac{k_p'}{2}\frac{w}{l} \left( V_{sg} - |V_{Tp}| \right)^2 \\
+    \sqrt{I_{d}} = \left(\frac{k_p' \cdot w}{2 l}\right)^{\frac{1}{2}} \cdot \left( V_{sg} - |V_{Tp}| \right) \\
+    V_{sg} = \left(\frac{k_p' \cdot w}{2 l}\right)^{\frac{-1}{2}} \cdot \sqrt{I_{d}} + |V_{Tp}| \\
+\end{gather*}
+
+\begin{equation}
+    k_p' = \frac{2l}{w\cdot m^2}
+    \label{eq:kpp}
+\end{equation}
+
+\begin{equation}
+    |V_{Tp}| = b
+    \label{eq:vtp}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/pmos_drain-current_vs_source-gate-voltage.png}
+    \caption{$\sqrt{I_{d}}$ plotted against $V_{sg}$ for varying $V_{bs}$ values.}
+    \label{fig:pmos_id_vs_vsg}
+\end{figure}
+
+\begin{center}
+    \begin{tabular}{ cc }
+        \toprule
+        Parameter    & Value         \\
+        \midrule
+        $k_p'$       & $\kpp$        \\
+        $V_{T0p}$    & $\vtopmos$    \\
+        2-norm error & $\kpptwonorm$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\subsection{Estimating $2\phi_{Fp}$}
+
+Similar to the process described in \cref{sub:tfn}, we can estimate $2\phi_{Fp}$ by minimizing the following error terms:
+
+\begin{gather*}
+e_1 = \frac{ \left[ \sqrt{2\phi_{Fp} + V_{bs2}} -\sqrt{2\phi_{Fp}} \right]}{ \left[ \sqrt{2\phi_{Fp} + V_{bs1}} -\sqrt{2\phi_{Fp}} \right]} - \frac{\alpha_2}{\alpha_1} \\
+e_2 = \frac{ \left[ \sqrt{2\phi_{Fp} + V_{bs3}} -\sqrt{2\phi_{Fp}} \right]}{ \left[ \sqrt{2\phi_{Fp} + V_{bs2}} -\sqrt{2\phi_{Fp}} \right]} - \frac{\alpha_3}{\alpha_2}
+\end{gather*}
+
+where $\alpha_m = V_{Tpm} - |V_{T0p}|$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/pmos_2-norm-error_vs_two-phi-f.png}
+    \caption{2-norm error vs $2\phi_{Fp}$ estimations}
+    \label{fig:pmos_twophi}
+\end{figure}
+
+\begin{center}
+    \begin{tabular}{ cc }
+        \toprule
+        Parameter    & Value          \\
+        \midrule
+        $2\phi_{Fp}$ & $\tpfp$        \\
+        2-norm error & $\tpfptwonorm$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\subsection{Estimating $\gamma_p$}
+
+Similar to the process described in \cref{sub:gamma_n}, we can estimate $\gamma_p$ using the following:
+
+\begin{equation}
+    V_{Tp} = \gamma_p \left[ \sqrt{2\phi_{Fp} + V_{bs}} - \sqrt{2\phi_{Fp}} \right] + V_{T0p}
+    \label{eq:gammap}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/pmos_threshold-voltage_vs_body-source-voltage.png}
+    \caption{Plot of \cref{eq:gamma}.}
+    \label{fig:pmos_gamma}
+\end{figure}
+
+Using \cref{eq:gammap} and \cref{fig:pmos_gamma} we get the following results:
+
+\begin{center}
+    \begin{tabular}{ cc }
+        \toprule
+        Parameter    & Value            \\
+        \midrule
+        $\gamma_p$   & $\gammap$        \\
+        2-norm error & $\gammaptwonorm$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\subsection{Estimating $\lambda_p$}
+
+
+
+Similar to \cref{sub:lambdan}, If we look at the full MOSFET current equation:
+\begin{gather*}
+    I_d=\frac{k_p'}{2}\frac{w_p}{l_p}\left( V_{sg} - |V_{Tp}| \right)^2 \left( 1 + \lambda_p V_{sd} \right)
+\end{gather*}
+
+We can derive:
+\begin{equation}
+    I_d = I_d^*\lambda_p \cdot V_{sd} + I_d^*
+    \label{eq:lambdap}
+\end{equation}
+
+Where $I_d^* = \frac{k_p'}{2}\frac{w_p}{l_p}\left( V_{sg} - |V_{Tp}| \right)^2$, and is constant for each graph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/pmos_drain-current_vs_source-drain-voltage.png}
+    \caption{$I_d$ vs $V_{sd}$ for different channel length values.}
+    \label{fig:pmos_id_vs_vsd}
+\end{figure}
+
+Once again, we only want to pick a subset of the graph to do our linear regression:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/pmos_drain-current_vs_source-drain-voltage_with_windows.png}
+    \caption{\cref{fig:pmos_id_vs_vsd} with linear regression regions highlighted.}
+    \label{fig:pmos_id_vs_vsd_highlighted}
+\end{figure}
+
+Finally we extract the following estimations:
+
+\begin{center}
+    \begin{tabular}{ ccc }
+        \toprule
+        Channel Length            & $\lambda$ Value & 2-norm Error           \\
+        \midrule
+        $L_p = 0.3 \mu\mathrm{m}$ & $\lambdapone$   & $\lambdaptwonormone$   \\
+        $L_p = 0.5 \mu\mathrm{m}$ & $\lambdaptwo$   & $\lambdaptwonormtwo$   \\
+        $L_p = 1 \mu\mathrm{m}$   & $\lambdapthree$ & $\lambdaptwonormthree$ \\
+        $L_p = 1.5 \mu\mathrm{m}$ & $\lambdapfour$  & $\lambdaptwonormfour$  \\
+        $L_p = 2 \mu\mathrm{m}$   & $\lambdapfive$  & $\lambdaptwonormfive$  \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/assets/graphs/pmos_lambda_vs_channel-length.png}
+    \caption{$\lambda_p$ values vs channel length.}
+    \label{fig:pmos_lp_vs_id}
+\end{figure}
+
+\section{Python Code}
+
+\includepdf[pages=-]{src/assets/nmos_process_characterization.py.pdf}
+\includepdf[pages=-]{src/assets/pmos_process_characterization.py.pdf}
+\includepdf[pages=-]{src/assets/latex_helper.py.pdf}
+
+\printbibliography
+
+\end{document}
