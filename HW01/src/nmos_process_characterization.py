@@ -188,8 +188,8 @@ for i, block in enumerate(data_blocks):
     sqrt_id = np.sqrt(block["data"][:, 0])
     vgs = block["data"][:, 1]
 
-    x = np.linspace(vgs[0], vgs[-1], 100)
     b = vth_vals[i]
+    x = np.linspace(b - 0.01, vgs[-1], 100)
     y = (1 / m_vals[i]) * x - ((1 / m_vals[i]) * b)
     plt.plot(x, y, color=colors[i])
 
@@ -202,6 +202,8 @@ for i, block in enumerate(data_blocks):
         label=rf"$V_{{sb}}$={block['label']}V",
     )
 
+plt.plot(np.linspace(0.9, 1.8, 100), np.zeros(100), 'm--')
+plt.plot(vth_vals, np.zeros(4), 'k*', label=r"$V_{T}$")
 plt.grid(True, axis="both", which="both", alpha=0.5)
 plt.xlabel(r"$V_{gs}$  (V)")
 plt.ylabel(r"$\sqrt{I_{d}}$  $(A^{\frac{1}{2}})$")
@@ -384,7 +386,7 @@ for i, block in enumerate(data_blocks):
 
     # Find the most accurate fit.
     v_range = 200e-3
-    v_start = 1  # Start well into saturated, but avoiding any potential punch-through
+    v_start = 0.7  # Start well into saturated, but avoiding any potential punch-through
     v_end = v_start + v_range
 
     mask = (vds >= v_start) & (vds <= v_end)
