@@ -1,0 +1,43 @@
+LTSpice Summarized Results
+
+Part F - Open/Closed-loop DC Currents
+
+Open-loop
+id1: I(ID1)=0.000487878220156
+id2: I(ID2)=0.000487878220156
+id3: I(ID3)=0.000487878220156
+id4: I(ID4)=0.000487878220156
+id5: I(ID5)=0.00511032249779
+id6: I(ID6)=0.00511032249779
+id7: I(ID7)=0.000975756440312
+id8: I(ID8)=0.0010000000475
+
+Closed-loop
+id1: I(ID1)=0.000487755285576
+id2: I(ID2)=0.000487990764668
+id3: I(ID3)=0.000487755285576
+id4: I(ID4)=0.000487990764668
+id5: I(ID5)=0.00523499492556
+id6: I(ID6)=0.00523499492556
+id7: I(ID7)=0.00097574602114
+id8: I(ID8)=0.0010000000475
+
+Part G - Open-loop Gains
+
+az: V(Vz)=(31.7530993864dB,180°) at 0.001
+aout: V(Vout)=(63.3169862864dB,0°) at 0.001
+
+Part H - Open-loop resistances
+
+rz: V(Vz)=(18754.934637,0) at 0.001
+rout: V(Vout)=(1784.1659529,0) at 0.001
+
+Part I - Closed-loop Gains
+
+az: V(Vz)=(-31.4455555549dB,180°) at 0.001
+aout: V(Vout)=(-0.00339222731244dB,0°) at 0.001
+
+Part J - Closed-loop resistances
+
+rz: V(Vz)=(12.9762895635,0) at 0.001
+rout: V(Vout)=(1.21381287931,0) at 0.001

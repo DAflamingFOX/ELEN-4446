@@ -1,0 +1,16 @@
+# LTSpice
+*.raw
+*.net
+*.log
+*.txt
+
+# LaTeX
+build
+
+# Wyers' demo
+hw1_ltspice_demo
+
+# Output PDFs
+*.pdf
+# Allow the assignment PDF
+!HW2_CMOS_OTA.pdf

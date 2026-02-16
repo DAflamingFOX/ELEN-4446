@@ -1,0 +1,359 @@
+\documentclass[12pt]{article}
+
+\input{preamble.tex}
+
+\usepackage{siunitx}
+\sisetup{
+    per-mode=fraction,
+    fraction-function=\tfrac
+}
+
+\title{Homework 2}
+
+\renewcommand{\thesection}{(\alph{section})}
+
+\begin{document}
+\maketitle
+
+\section{Open-Loop / Closed-Loop DC Currents} \label{section:dc-current}
+
+The bias current flows directly through $M_{8}$, so, $I_{D8} = I_{bias} = 1 \unit{\milli\ampere}$.
+
+Since $M_{7}$ and $M_{8}$ form a simple current mirror, and $M_{7}$ and $M_{8}$ have the same geometry and number of parallel devices, so $I_{D7} = I_{D8} = 1\unit{\milli\ampere}$.
+
+Because the differential input is $0\unit{\volt}$, $V_{in+} = V_{in-} = \frac{V_{DD}}{2}$, then $I_{D1} = I_{D2} = \frac{I_{D7}}{2} = 500\unit{\micro\ampere}$.
+
+Since $M_{3}$ and $M_{1}$ share a current path, as does $M_{4}$ and $M_{2}$, Then $I_{D3} = I_{D1,2} = 500\unit{\micro\ampere}$ and $I_{D4} = I_{D1,2} = 500\unit{\micro\ampere}$.
+
+$M_{8}$ and $M_{5}$ also form a current mirror, but their parallel device count is different, The ratio $\frac{M_{5}}{M_{8}} = 5$, so $I_{D5} = 5 \cdot I_{D8} = 5\unit{\milli\ampere}$.
+
+$M_{6}$ shares its current path with $M_{5}$, so $I_{D6} = I_{D5} = 5\unit{\milli\ampere}$.
+
+$\boxed{I_{D1,2,3,4} = 500\unit{\micro\ampere}, \quad I_{D5,6} = 5\unit{\milli\ampere}, \quad I_{D7,8} = 1\unit{\milli\ampere}}$
+
+\section{Open-Loop Gains} \label{section:open-loop-gains}
+
+Calculate gain $A_{z} = \frac{V_{z}}{V_{in}}$.
+
+\begin{align*}
+    A_{1} & = \frac{V_{y}}{V_{in-}} \cdot \frac{V_{z}}{V_{y}}                                                                           \\
+          & = -g_{m1,2}\left( r_{ds1,2} \parallel \frac{1}{g_{m3,4}}\right) \cdot -g_{m3,4}\left( r_{ds3,4} \parallel r_{ds1,2} \right) \\
+          & \approx \frac{g_{m1,2}}{\cancel{g_{m3,4}}} \cancel{g_{m3,4}} \left( r_{ds3,4} \parallel r_{ds1,2} \right)                   \\
+          & \approx g_{m1,2} \left( r_{ds3,4} \parallel r_{ds1,2} \right)
+\end{align*}
+\begin{align*}
+    A_{2} & = \frac{V_{z}}{V_{in+}}                                 \\
+          & = -g_{m1,2}\left( r_{ds1,2} \parallel r_{ds3,4} \right)
+\end{align*}
+
+Apply $\frac{-V_{in}}{2}$ to $V_{in-}$ and $\frac{V_{in}}{2}$ to $V_{in+}$ to get $V_{z} / V_{in}$.
+
+\begin{align*}
+    V_{z1}               & = g_{m1,2} \left( r_{ds3,4} \parallel r_{ds1,2} \right) \cdot \frac{-V_{in}}{2}                                                                                \\
+    V_{z2}               & = -g_{m1,2}\left( r_{ds1,2} \parallel r_{ds3,4} \right) \cdot \frac{V_{in}}{2}                                                                                 \\
+    V_{z}                & = V_{z1} + V_{z2}                                                                                                                                              \\
+    V_{z}                & = g_{m1,2} \left( r_{ds3,4} \parallel r_{ds1,2} \right) \cdot \frac{-V_{in}}{2} + -g_{m1,2}\left( r_{ds1,2} \parallel r_{ds3,4} \right) \cdot \frac{V_{in}}{2} \\
+    V_{z}                & = -g_{m1,2} \left( r_{ds1,2} \parallel r_{ds3,4} \right) V_{in}                                                                                                \\
+    \frac{V_{z}}{V_{in}} & = -g_{m1,2} \left( r_{ds1,2} \parallel r_{ds3,4} \right)                                                                                                       \\
+    \frac{V_{z}}{V_{in}} & = -\sqrt{2 k_{n}' \left(\frac{w_{1,2}}{l_{1,2}}\right) I_{D1,2}} \cdot \left( \frac{1}{\lambda_{n} I_{D1,2}} \parallel \frac{1}{\lambda_{p} I_{D3,4}}  \right) \\
+    \frac{V_{z}}{V_{in}} & = -2\unit{\milli\ampere\per\volt} \cdot \frac{28.571\unit{\kilo\ohm} \cdot 40\unit{\kilo\ohm}}{28.571\unit{\kilo\ohm} + 40\unit{\kilo\ohm}}                    \\
+    \frac{V_{z}}{V_{in}} & = \boxed{-33.33 \unit{\volt\per\volt} \quad \text{or} \quad 30.56\unit{\decibel}}
+\end{align*}
+
+\begin{align*}
+    \frac{V_{out}}{V_{in}} & = \frac{V_{out}}{V_{z}} \cdot \frac{V_{z}}{V_{in}}                                                                                                                \\
+    \frac{V_{out}}{V_{z}}  & = -g_{m6}, \left( r_{ds6} \parallel r_{ds5} \right)                                                                                                               \\
+    \frac{V_{out}}{V_{z}}  & = -\sqrt{2 k_{p}' m_{6} \left( \frac{w_{6}}{l_{6}} \right) I_{D5,6}} \cdot \left( \frac{1}{\lambda_{p} I_{D5,6}} \parallel \frac{1}{\lambda_{n} I_{D5,6}} \right) \\
+    \frac{V_{out}}{V_{z}}  & = -20 \unit{\milli\ampere\per\volt} \cdot \left( \frac{4\unit{\kilo\ohm} \cdot 2.857\unit{\kilo\ohm}}{4\unit{\kilo\ohm} + 2.857\unit{\kilo\ohm}} \right)          \\
+    \frac{V_{out}}{V_{z}}  & = -33.33\unit{\volt\per\volt}                                                                                                                                     \\
+    \frac{V_{out}}{V_{in}} & = -33.33\unit{\volt\per\volt} \cdot -33.33\unit{\volt\per\volt}                                                                                                   \\
+    \frac{V_{out}}{V_{in}} & = \boxed{1.11\unit{\kilo\volt\per\volt} \quad \text{or} \quad 60.91\unit{\decibel}}
+\end{align*}
+
+\section{Open-Loop Resistances} \label{section:open-loop-resistance}
+
+\begin{align*}
+    R_{z} & = r_{ds2} \parallel r_{ds4}                                                                           \\
+    R_{z} & = \frac{28.571\unit{\kilo\ohm} \cdot 40\unit{\kilo\ohm}}{28.571\unit{\kilo\ohm} + 40\unit{\kilo\ohm}} \\
+    R_{z} & = \boxed{16.67\unit{\kilo\ohm}}
+\end{align*}
+\begin{align*}
+    R_{out} & = r_{ds5} \parallel r_{ds5}                                                                       \\
+    R_{out} & = \frac{4\unit{\kilo\ohm} \cdot 2.857\unit{\kilo\ohm}}{4\unit{\kilo\ohm} + 2.857\unit{\kilo\ohm}} \\
+    R_{out} & = \boxed{1.67\unit{\kilo\ohm}}
+\end{align*}
+
+\section{Closed-Loop Gains} \label{section:closed-loop-gains}
+
+\begin{align*}
+    A_{1}                                & = \frac{V_{z}}{V_{in}}_{open-loop}                                                       \\
+    A_{2}                                & = \frac{V_{out}}{V_{z}}_{open-loop}                                                      \\
+    V_{z}                                & = A_{1} \cdot \left( V_{in+} - V_{out} \right)                                           \\
+    V_{z}                                & = A_{1} \cdot \left( V_{in+} - A_{2} V_{z} \right)                                       \\
+    V_{z}                                & = A_{1} V_{in} - A_{1} A_{2} V_{z}                                                       \\
+    V_{z} \left( 1 + A_{1} A_{2} \right) & = A_{1} V_{in}                                                                           \\
+    \frac{V_{z}}{V_{in}}                 & = \frac{A_{1}}{ 1 + A_{1}A_{2}}                                                          \\
+    \frac{V_{z}}{V_{in}}                 & = \frac{-33.33\unit{\volt\per\volt}}{1 + 1.11\unit{\kilo\volt\per\volt}}                 \\
+    \frac{V_{z}}{V_{in}}                 & = \boxed{-29.98\unit{\milli\volt\per\volt} \quad \text{or} \quad -30.46\unit{\decibel}}
+\end{align*}
+
+\begin{align*}
+    A                            & = \frac{V_{out}}{V_{in}}_{open-loop}                                               \\
+    V_{out}                      & = A \left( V_{in+} - V_{in-} \right)                                               \\
+    V_{out}                      & = A V_{in+} - A V_{in-}                                                            \\
+    V_{out}                      & = A V_{in} - A V_{out}                                                             \\
+    V_{out} \left( 1 + A \right) & = A V_{in}                                                                         \\
+    \frac{V_{out}}{V_{in}}       & = \frac{A}{1 + A}                                                                  \\
+    \frac{V_{out}}{V_{in}}       & = \frac{1.11\unit{\kilo\volt\per\volt}}{1.11\unit{\kilo\volt\per\volt}}            \\
+    \frac{V_{out}}{V_{in}}       & = \boxed{0.999\unit{\volt\per\volt} \quad \text{or} \quad -0.00782\unit{\decibel}}
+\end{align*}
+
+\section{Closed-Loop Resistances} \label{section:closed-loop-resistance}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/by_hand_closedloop_resistance_rz.jpg}
+    \caption{$R_{z}$ reference circuit.}
+    \label{fig:byhand-rz-circuit}
+\end{figure}
+
+\begin{align*}
+    \frac{V_{out}}{V_{z}}                 & = -33.33\unit{\volt\per\volt}                                              \\
+    V_{out}                               & =\frac{V_{out}}{V_{z}}\cdot V_{z}                                          \\
+    V_{out}                               & =\frac{V_{out}}{V_{z}}\cdot V_{test}                                       \\
+    V_{out}                               & =-33.33\unit{\volt}                                                        \\
+    I_{D1}                                & =g_{m1,2}\cdot V_{gs1}                                                     \\
+    I_{D1}                                & =g_{m1,2}\cdot V_{out}                                                     \\
+    I_{D1}                                & =2\unit{\milli\ampere\per\volt}\cdot -33.33\unit{\volt}                    \\
+    I_{D1}                                & =-66.66\unit{\milli\ampere}                                                \\
+    I_{D4} + I_{test}                     & = I_{D2}                                                                   \\
+    -66.66\unit{\milli\ampere} + I_{test} & = \frac{V_{test}}{r_{ds2}}                                                 \\
+    I_{test}                              & = \frac{1\unit{\volt}}{28.871\unit{\kilo\ohm}} + 66.66\unit{\milli\ampere} \\
+    I_{test}                              & = 66.67\unit{\milli\ampere}                                                \\
+    R_{z}                                 & = \frac{V_{test}}{I_{test}}                                                \\
+    R_{z}                                 & = \frac{1\unit{\volt}}{66.67\unit{\milli\ampere}}                          \\
+    R_{z}                                 & = \boxed{14.99\unit{\ohm}}
+\end{align*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/by_hand_closedloop_resistance_rout.jpg}
+    \caption{$R_{out}$ reference circuit.}
+    \label{fig:byhand-rout-circuit}
+\end{figure}
+
+\begin{align*}
+    V_{in}   & = (0-V_{test})                                                                                                              \\
+    V_{in}   & = -V_{test}                                                                                                                 \\
+    V_{z}    & = \frac{V_{z}}{V_{in}} \cdot -V_{test}                                                                                      \\
+    I_{D6}   & = g_{m6} \cdot \left( -V_{test} \cdot \frac{V_{z}}{V_{in}} \right)                                                          \\
+    I_{D6}   & = I_{test} + I_{D5}                                                                                                         \\
+    I_{test} & = g_{m6} \cdot \left( -V_{test} \cdot \frac{V_{z}}{V_{in}} \right) - \frac{1}{2.875\unit{\kilo\ohm}}                        \\
+    I_{test} & = 20\unit{\milli\ampere\per\volt} \left( -1\unit{\volt} \cdot -33.33\unit{\volt\per\volt} \right) - 350\unit{\micro\ampere} \\
+    I_{test} & = 666.60\unit{\milli\ampere}                                                                                                \\
+    R_{out}  & = \frac{V_{test}}{I_{test}}                                                                                                 \\
+    R_{out}  & = \boxed{1.50\unit{\ohm}}
+\end{align*}
+
+\section{LTSpice Open-Loop / Closed-Loop DC Currents}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/openloop_dc_current.png}
+    \caption{Open-Loop DC Current LTSpice schematic.}
+    \label{fig:spice-open-loop-dc-current-circuit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/closedloop_dc_current.png}
+    \caption{Closed-Loop DC Current LTSpice schematic.}
+    \label{fig:spice-closed-loop-dc-current-circuit}
+\end{figure}
+
+Using \crefrange{fig:spice-open-loop-dc-current-circuit}{fig:spice-closed-loop-dc-current-circuit} we are able to determine the open-loop and closed-loop DC operating point of the OTA circuit.
+The drain current for each MOSFET is shown in \cref{table:dc-current-results} below.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ clll }
+        \toprule
+                 & Expected Value              & Open-Loop Value                 & Closed-Loop Value               \\
+        \midrule
+        $I_{D1}$ & $500\,\unit{\micro\ampere}$ & $487.878\,\unit{\micro\ampere}$ & $487.755\,\unit{\micro\ampere}$ \\
+        $I_{D2}$ & $500\,\unit{\micro\ampere}$ & $487.878\,\unit{\micro\ampere}$ & $487.991\,\unit{\micro\ampere}$ \\
+        $I_{D3}$ & $500\,\unit{\micro\ampere}$ & $487.878\,\unit{\micro\ampere}$ & $487.755\,\unit{\micro\ampere}$ \\
+        $I_{D4}$ & $500\,\unit{\micro\ampere}$ & $487.878\,\unit{\micro\ampere}$ & $487.991\,\unit{\micro\ampere}$ \\
+        $I_{D5}$ & $5\,\unit{\milli\ampere}$   & $5.110\,\unit{\milli\ampere}$   & $5.235\,\unit{\milli\ampere}$   \\
+        $I_{D6}$ & $5\,\unit{\milli\ampere}$   & $5.110\,\unit{\milli\ampere}$   & $5.235\,\unit{\milli\ampere}$   \\
+        $I_{D7}$ & $1\,\unit{\milli\ampere}$   & $975.756\,\unit{\micro\ampere}$ & $975.746\,\unit{\micro\ampere}$ \\
+        $I_{D8}$ & $1\,\unit{\milli\ampere}$   & $1.000\,\unit{\milli\ampere}$   & $1.000\,\unit{\milli\ampere}$   \\
+        \bottomrule
+    \end{tabular}
+    \caption{DC Current Results}
+    \label{table:dc-current-results}
+\end{table}
+
+The expected values we derived in \cref{section:dc-current} match fairly well with the values obtained using \crefrange{fig:spice-open-loop-dc-current-circuit}{fig:spice-closed-loop-dc-current-circuit}.
+The minor variations are likely from using a more advanced model than the by-hand work.
+
+We can additionally validate that all of the MOSFETs are in saturation, by checking the \verb|Vdsat| and \verb|Vds| values produced by LTSpice in \crefrange{fig:spice-open-loop-dc-current-mosfet}{fig:spice-closed-loop-dc-current-mosfet}.
+Since the $|V_{ds}| > |V_{dsat}|$ for all devices, both simulations are acceptable.
+This doesn't necessarily indicate they are correct, simply that all the MOSFETs are operating in saturation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/openloop_dc_current_mosfet.png}
+    \caption{Open-Loop DC Current MOSFET Values.}
+    \label{fig:spice-open-loop-dc-current-mosfet}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/closedloop_dc_current_mosfet.png}
+    \caption{Closed-Loop DC Current MOSFET Values.}
+    \label{fig:spice-closed-loop-dc-current-mosfet}
+\end{figure}
+
+\section{LTSpice Open-Loop Gains} \label{section:spice-open-loop-gain}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/openloop_gain.png}
+    \caption{Open-Loop Gain LTSpice schematic.}
+    \label{fig:spice-open-loop-gain-circuit}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ ccc }
+        \toprule
+                                 & Expected Value           & Simulated Value           \\
+        \midrule
+        $\frac{V_{z}}{V_{in}}$   & $30.46\,\unit{\decibel}$ & $31.753\,\unit{\decibel}$ \\
+        $\frac{V_{out}}{V_{in}}$ & $60.91\,\unit{\decibel}$ & $63.320\,\unit{\decibel}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Open-Loop Gain Values.}
+    \label{table:open-loop-gain}
+\end{table}
+
+In order to measure the gain of the circuit, we add an AC voltage of $1\unit{\volt}$ to the $v_{in+}$ input, and set the $V_{in-}$ input to AC ground ($0\unit{\volt}$).
+Be sure to leave all DC values intact however, as these still affect the small-signal models.
+
+After setting up the inputs, we can read the voltage off the $V_{z}$ and $V_{out}$ nodes and its AC value, either in $\unit{\decibel}$ or $\unit{\volt}$ will be the gain value relative to $V_{in}$.
+
+Note that it doesn't matter which input node we set as the $1\unit{v}$ input and which we set as the AC ground, the only change it will cause is the phase angle of the result,
+which is expected considering we're working with a differential input.
+
+Running the simulation from \cref{fig:spice-open-loop-gain-circuit} will produce the values shown in \cref{table:open-loop-gain}. These values are very close to those we derived in \cref{section:open-loop-gains}.
+The minor variations are likely from using a more advanced model than the by-hand work.
+
+\section{LTSpice Open-Loop Resistances} \label{section:spice-open-loop-resistance}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/openloop_resistance_rz.png}
+    \caption{Open-Loop Resistance $R_{z}$ LTSpice schematic.}
+    \label{fig:spice-open-loop-resistance-rz-circuit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/openloop_resistance_rout.png}
+    \caption{Open-Loop Resistance $R_{out}$ LTSpice schematic.}
+    \label{fig:spice-open-loop-resistance-rout-circuit}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \toprule
+                  & Expected Value             & Simulated Value          \\
+        \midrule
+        $R_{z}$   & $16.667\,\unit{\kilo\ohm}$ & $18.754\unit{\kilo\ohm}$ \\
+        $R_{out}$ & $1.667\,\unit{\kilo\ohm}$  & $1.784\unit{\kilo\ohm}$  \\
+        \bottomrule
+    \end{tabular}
+    \caption{Open-Loop Resistance Values.}
+    \label{table:open-loop-resistance}
+\end{table}
+
+In order to find the resistance at any point in the circuit, we can attach a test current source, $I_{test}$, and measure the voltage produced at that node.
+Conviniently, due to Ohm's law, if we use a $1\unit{\ampere}$ test source, the voltage at the node of interest will be equal to the resistance at that node.
+
+We can use \cref{fig:spice-open-loop-resistance-rz-circuit} to calculate the resistance at node $V_{z}$, and \cref{fig:spice-open-loop-resistance-rout-circuit} for $V_{out}$.
+s
+Comparing the results from \cref{section:open-loop-resistance} and \cref{table:open-loop-resistance}, we see that they are fairly similar.
+The minor variations are likely from using a more advanced model than the by-hand work.
+
+\section{LTSpice Closed-Loop Gains} \label{section:spice-closed-loop-gain}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/closedloop_gain.png}
+    \caption{Closed-Loop Gain LTSpice schematic.}
+    \label{fig:spice-closed-loop-gain-circuit}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ ccc }
+        \toprule
+                                 & Expected Value              & Simulated Value             \\
+        \midrule
+        $\frac{V_{z}}{V_{in}}$   & $-30.46\,\unit{\decibel}$  & $-31.446\,\unit{\decibel}$  \\
+        $\frac{V_{out}}{V_{in}}$ & $-0.00782\,\unit{\decibel}$ & $-0.00339\,\unit{\decibel}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Closed-Loop Gain Values.}
+    \label{table:closed-loop-gain}
+\end{table}
+
+Similar to \cref{section:spice-open-loop-gain}, we set an AC voltage of $1\unit{\volt}$ to the input while leaving all DC values as-is,
+then we can measure the voltage at nodes $V_{z}$ and $V_{out}$ directly as the gain.
+
+Running the simulation from \cref{fig:spice-closed-loop-gain-circuit} will produce the values shown in \cref{table:closed-loop-gain}.
+These values are very close to those we derived in \cref{section:closed-loop-gains}.
+The minor variations are likely from using a more advanced model than the by-hand work.
+
+\section{LTSpice Closed-Loop Resistances} \label{section:spice-closed-loop-resistance}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/closedloop_resistance_rz.png}
+    \caption{Closed-Loop Resistance $R_{z}$ LTSpice schematic.}
+    \label{fig:spice-closed-loop-resistance-rz-circuit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/closedloop_resistance_rout.png}
+    \caption{Closed-Loop Resistance $R_{out}$ LTSpice schematic.}
+    \label{fig:spice-closed-loop-resistance-rout-circuit}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \toprule
+                  & Expected Value             & Simulated Value          \\
+        \midrule
+        $R_{z}$   & $14.99\,\unit{\ohm}$ & $12.976\unit{\ohm}$ \\
+        $R_{out}$ & $1.50\,\unit{\ohm}$  & $1.214\unit{\ohm}$  \\
+        \bottomrule
+    \end{tabular}
+    \caption{Closed-Loop Resistance Values.}
+    \label{table:closed-loop-resistance}
+\end{table}
+
+Similar to \cref{section:spice-open-loop-resistance}, in order to find the resistance at any point in the circuit, we can attach a test current source, $I_{test}$, and measure the voltage produced at that node.
+Due to Ohm's law, if we use a $1\unit{\ampere}$ test source, the voltage at the node of interest will be equal to the resistance at that node.
+
+We can use \cref{fig:spice-closed-loop-resistance-rz-circuit} to calculate the resistance at node $V_{z}$, and \cref{fig:spice-closed-loop-resistance-rout-circuit} for $V_{out}$.
+
+Comparing the results from \cref{section:closed-loop-resistance} and \cref{table:closed-loop-resistance}, we see that they are very similar.
+The minor variations are likely from using a more advanced model than the by-hand work.
+
+
+\end{document}
